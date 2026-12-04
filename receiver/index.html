@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HAIDER CAST Receiver</title>
+<style>
+:root{color-scheme:dark}*{box-sizing:border-box}body{margin:0;background:#090b10;color:#f5f6fa;font:16px system-ui;min-height:100vh;display:grid;place-items:center}.wrap{width:min(900px,92vw);text-align:center}h1{letter-spacing:.12em;font-size:clamp(22px,4vw,38px)}p{color:#aab0bd}video{width:100%;aspect-ratio:16/9;background:#000;border:1px solid #252a35;border-radius:18px;object-fit:contain}.status{margin:18px auto;padding:12px 18px;border:1px solid #303746;border-radius:999px;display:inline-block;color:#b9c2d0}
+</style>
+</head>
+<body><main class="wrap"><h1>HAIDER SCREEN CAST</h1><p>TV Receiver</p><video id="screen" autoplay playsinline controls></video><div class="status" id="status">Waiting for sender connection</div><p>Keep this page open on the same Wi-Fi network as your iPhone.</p></main>
+<script>
+// Receiver UI scaffold only. WebRTC signaling and pairing are not wired yet.
+const status=document.getElementById('status');
+if(!('RTCPeerConnection' in window)){status.textContent='This TV browser does not support WebRTC.';}
+</script></body></html>
