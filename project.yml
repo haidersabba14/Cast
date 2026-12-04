@@ -1,0 +1,37 @@
+name: HaiderScreenCast
+options:
+  bundleIdPrefix: com.haidersabba
+  deploymentTarget:
+    iOS: "16.0"
+targets:
+  HaiderScreenCast:
+    type: application
+    platform: iOS
+    sources:
+      - path: HaiderScreenCast
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.haidersabba.screencast
+        PRODUCT_NAME: HAIDER SCREEN CAST ULTIMATE
+        INFOPLIST_KEY_CFBundleDisplayName: HAIDER CAST
+        INFOPLIST_KEY_NSLocalNetworkUsageDescription: Find compatible screen-casting receivers on your local network.
+        INFOPLIST_KEY_NSBonjourServices:
+          - _http._tcp
+          - _googlecast._tcp
+        SWIFT_VERSION: 5.0
+        TARGETED_DEVICE_FAMILY: "1,2"
+  HaiderBroadcast:
+    type: app-extension
+    platform: iOS
+    sources:
+      - path: HaiderBroadcast
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.haidersabba.screencast.broadcast
+        PRODUCT_NAME: HaiderBroadcast
+        INFOPLIST_KEY_CFBundleDisplayName: Haider Broadcast
+        INFOPLIST_KEY_NSExtension_NSExtensionPointIdentifier: com.apple.broadcast-services-upload
+        INFOPLIST_KEY_NSExtension_NSExtensionPrincipalClass: $(PRODUCT_MODULE_NAME).SampleHandler
+        SWIFT_VERSION: 5.0
+        IPHONEOS_DEPLOYMENT_TARGET: "16.0"
+        SKIP_INSTALL: YES
